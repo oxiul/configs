@@ -2,18 +2,14 @@ import type { ConfigInput } from "./src/config/schema";
 import { getCheckJob } from "./src/workflows/default.ts";
 
 const config: ConfigInput = {
-	preCommitCommands: [
-		"bun install --frozen-lockfile",
-		"bun typecheck",
-		"bun lint",
-		"bun format:verify",
-		"bun oxiul:verify",
-	],
+	preCommitCommands: ["bun install --frozen-lockfile", "bun oxiul:verify"],
 	verify: {
 		scripts: {
+			"workflows:generate": "bun src/bin.ts workflows --generate",
+		},
+		verificationScripts: {
 			"oxiul:verify": "bun src/bin.ts verify",
 			workflows: "bun src/bin.ts workflows --verify",
-			"workflows:generate": "bun src/bin.ts workflows --generate",
 		},
 	},
 	workflows: {

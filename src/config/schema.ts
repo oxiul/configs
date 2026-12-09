@@ -19,6 +19,7 @@ export const configSchema = z.object({
 				.refine((version) => valid(version))
 				.default(() => MIN_NODE_VERSION),
 			scripts: z.record(z.string(), z.string()).optional(),
+			verificationScripts: z.record(z.string(), z.string()).optional(),
 		})
 		.default(() => ({
 			minBunVersion: MIN_BUN_VERSION,

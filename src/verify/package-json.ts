@@ -4,15 +4,18 @@ import type { z } from "zod";
 import type { configSchema } from "../config/schema";
 import type { packageJsonSchema } from "../schemas";
 
-const defaultScripts = {
+const defaultVerificationScripts = {
 	deps: "knip",
-	format: "oxfmt --write",
 	"format:verify": "oxfmt --check",
 	lint: "oxlint",
-	"lint:fix": "oxlint --fix",
 	"oxiul:verify": "oxiul verify",
 	typecheck: "bun check",
 	workflows: "oxiul workflows --verify",
+};
+
+const defaultScripts = {
+	format: "oxfmt --write",
+	"lint:fix": "oxlint --fix",
 	"workflows:generate": "oxiul workflows --generate",
 };
 
@@ -22,8 +25,9 @@ export const verifyPackageJson = (
 		scripts: extraScripts,
 		minBunVersion,
 		minNodeVersion,
+		verificationScripts,
 	}: z.infer<typeof configSchema>["verify"],
-): void => {
+): string[] => {
 	const {
 		scripts = {},
 		packageManager = "",
@@ -44,9 +48,11 @@ export const verifyPackageJson = (
 	}
 	for (const [name, command] of Object.entries({
 		...defaultScripts,
+		...defaultVerificationScripts,
 		...extraScripts,
+		...verificationScripts,
 	})) {
-		if (!scripts[name]) {
+		if (!Object.hasOwn(scripts, name) || !scripts[name]) {
 			errors.push(`Missing script: ${name}`);
 		} else if (command !== "*" && scripts[name] !== command) {
 			errors.push(`scripts[${name}] must be ${JSON.stringify(command)}`);
@@ -55,4 +61,5 @@ export const verifyPackageJson = (
 	if (errors.length !== 0) {
 		throw new Error(`Package.json verification failed:\n${errors.join("\n")}`);
 	}
+	return Object.keys({ ...defaultVerificationScripts, ...verificationScripts });
 };

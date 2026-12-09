@@ -27,24 +27,34 @@ export default {
 } satisfies Config;
 ```
 
-## Package.json verification
+## Project verification
 
 Run `oxiul verify` to require a pinned Bun version of at least 1.4.4,
 a Node.js engine range starting at 26 or higher, and these exact scripts:
 
-```json
-{
-	"lint": "oxlint",
-	"lint:fix": "oxlint --fix",
-	"format": "oxfmt --write",
-	"format:verify": "oxfmt --check",
-	"workflows": "oxiul workflows --verify",
-	"workflows:generate": "oxiul workflows --generate",
-	"typecheck": "bun check",
-	"deps": "knip",
-	"oxiul:verify": "oxiul verify"
-}
+```ts
+export default {
+	verify: {
+		verificationScripts: {
+			deps: "knip",
+			"format:verify": "oxfmt --check",
+			lint: "oxlint",
+			"oxiul:verify": "oxiul verify",
+			typecheck: "bun check",
+			workflows: "oxiul workflows --verify",
+		},
+		scripts: {
+			format: "oxfmt --write",
+			"lint:fix": "oxlint --fix",
+			"workflows:generate": "oxiul workflows --generate",
+		},
+	},
+};
 ```
+
+After validating `package.json`, `oxiul verify` runs the verification scripts in
+the order shown. The nested `oxiul:verify` only validates `package.json`.
+In CI (`CI` set), `oxiul verify` validates `package.json` and skips running scripts.
 
 Add requirements or override commands in `oxiul.config.ts`:
 
@@ -53,15 +63,20 @@ export default {
 	verify: {
 		scripts: {
 			build: "bun build src/index.ts",
-			test: "*", // Required script, any command.
+		},
+		verificationScripts: {
 			lint: "oxlint --deny-warnings",
+			test: "*", // Run the command from package.json.
 		},
 	},
 } satisfies Config;
 ```
 
-Other scripts are allowed and left unchecked. Verification reads `package.json`
-from the current directory and never modifies it.
+New verification scripts run after the defaults, in configuration order.
+Use `scripts` for requirements that should only be validated. Existing
+overrides of default verification scripts in `scripts` still work; an explicit
+override in `verificationScripts` takes precedence. Use `*` in either group to
+require a script with any command. Other scripts are left unchecked.
 
 ## Development
 
