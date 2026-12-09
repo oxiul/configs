@@ -1,5 +1,11 @@
 # @oxiul/configs
 
+## 0.5.0
+
+### Minor Changes
+
+- [`a0b8e68`](https://github.com/oxiul/configs/commit/a0b8e687dce651bbf31b3bc44f38548847d3cbc9) Thanks [@luixo](https://github.com/luixo)! - Run configured verification scripts in order with `oxiul verify` outside CI.
+
 ## 0.4.2
 
 ### Patch Changes
