@@ -5,7 +5,7 @@ import type { configSchema } from "../config/schema";
 import type { packageJsonSchema } from "../schemas";
 
 const defaultVerificationScripts = {
-	deps: "knip",
+	deps: "fallow --code-config allow --skip-analyses health",
 	"format:verify": "oxfmt --check",
 	lint: "oxlint",
 	"oxiul:verify": "oxiul verify",

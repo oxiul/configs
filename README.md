@@ -2,15 +2,19 @@
 
 ## Lint config
 
-A shared config for oxlint
+`getLintConfig` loads the plugins for enabled features from your project.
+Install `eslint-plugin-package-json` for the default settings, or use
+`packageJson: false`. The `tailwind`, `tanstackRouter` and `playwright` options
+use `eslint-plugin-better-tailwindcss`, `@tanstack/eslint-plugin-router` and
+`eslint-plugin-playwright`, respectively.
 
 ## Format config
 
 A shared config for oxfmt
 
-## Knip config
+## Deps config
 
-In `knip.config.ts`, use `ignoreIfPresent` for optional files or directories
+Use `getFallowConfig()` in your `fallow.config.ts`.
 
 ## GitHub Actions
 
@@ -36,7 +40,7 @@ a Node.js engine range starting at 26 or higher, and these exact scripts:
 export default {
 	verify: {
 		verificationScripts: {
-			deps: "knip",
+			deps: "fallow --code-config allow --skip-analyses health",
 			"format:verify": "oxfmt --check",
 			lint: "oxlint",
 			"oxiul:verify": "oxiul verify",
