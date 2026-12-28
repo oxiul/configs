@@ -1,5 +1,11 @@
 # @oxiul/configs
 
+## 0.6.0
+
+### Minor Changes
+
+- [`3dbc488`](https://github.com/oxiul/configs/commit/3dbc4887883008dbb841e34486f01bf44f447417) Thanks [@luixo](https://github.com/luixo)! - Replace Knip and `getKnipConfig` with `getFallowConfig`. Install `fallow`, export `getFallowConfig()` as the default in `fallow.config.ts`, and update the `deps` script for `oxiul verify`.
+
 ## 0.5.0
 
 ### Minor Changes
